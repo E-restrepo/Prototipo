@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Los Diarios de la Boticaria N.9</title>
+    <link rel="stylesheet" href="boticaria.css">
+</head>
+<body>
+    <div class="product-page">
+        <button class="close-button" onclick="window.history.back()">×</button>
+        
+        <div class="product-container">
+            <div class="product-image-section">
+                <img src="boticaria.svg" alt="Los Diarios de la Boticaria N.9" class="img">
+            </div>
+            
+            <div class="product-info-section">
+                <h1 class="product-name">LOS DIARIOS DE LA BOTICARIA N.9</h1>
+                <p class="product-price">PRECIO DE VENTA: $42.000</p>
+                
+                <div class="product-description">
+                    <p>
+                        La caravana visita el palacio luego de mucho tiempo de misterio, por lo que Maomao y Xiahuang salen a disfrutar de las compras. Allí se encuentran con la dama de compañía que rescató a la gatita. Además, Jinshi le hace un nuevo pedido, el cual se conecta con otro incidente... ¡Este volumen 9 le trae a Maomao nuevos incidentes y misterios!
+                    </p>
+                </div>
+                
+                <button class="add-to-cart-btn" onclick="addToCart()">AÑADIR AL CARRITO</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function addToCart() {
+            // Datos del producto
+            const product = {
+                title: 'Los Diarios de la Boticaria N.9',
+                price: '$42.000',
+                description: 'La caravana visita el palacio luego de mucho tiempo de misterio, por lo que Maomao y Xiahuang salen a disfrutar de las compras. Allí se encuentran con la dama de compañía que rescató a la gatita. Además, Jinshi le hace un nuevo pedido, el cual se conecta con otro incidente... ¡Este volumen 9 le trae a Maomao nuevos incidentes y misterios!',
+                image: 'boticaria.svg'
+            };
+
+            // Obtener carrito actual
+            let cart = localStorage.getItem('cart');
+            cart = cart ? JSON.parse(cart) : [];
+
+            // Agregar producto
+            cart.push(product);
+
+            // Guardar en localStorage
+            localStorage.setItem('cart', JSON.stringify(cart));
+
+            // Redirigir al carrito
+            window.location.href = 'carrito.html';
+        }
+    </script>
+</body>
+</html>

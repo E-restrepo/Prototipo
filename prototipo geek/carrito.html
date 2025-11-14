@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrito de Compra</title>
+    <link rel="stylesheet" href="carrito.css">
+</head>
+<body>
+    <div class="cart-header">
+        <h1>CARRITO DE COMPRA</h1>
+    </div>
+    <div class="cart-underline"></div>
+
+    <div class="cart-container">
+        <div id="cartContent">
+            <!-- El contenido del carrito se cargará aquí dinámicamente -->
+        </div>
+    </div>
+
+    <script>
+        // Función para obtener los productos del carrito desde localStorage
+        function getCartItems() {
+            const cart = localStorage.getItem('cart');
+            return cart ? JSON.parse(cart) : [];
+        }
+
+        // Función para guardar los productos del carrito en localStorage
+        function saveCartItems(items) {
+            localStorage.setItem('cart', JSON.stringify(items));
+        }
+
+        // Función para calcular el total del carrito
+        function calculateTotal(items) {
+            return items.reduce((total, item) => {
+                const price = parseInt(item.price.replace(/[$.]/g, ''));
+                return total + price;
+            }, 0);
+        }
+
+        // Función para formatear el precio
+        function formatPrice(price) {
+            return '$' + price.toLocaleString('es-CO');
+        }
+
+        // Función para eliminar un producto del carrito
+        function removeFromCart(index) {
+            let items = getCartItems();
+            items.splice(index, 1);
+            saveCartItems(items);
+            renderCart();
+        }
+
+        // Función para renderizar el carrito
+        function renderCart() {
+            const cartContent = document.getElementById('cartContent');
+            const items = getCartItems();
+
+            if (items.length === 0) {
+                cartContent.innerHTML = `
+                    <div class="cart-empty">
+                        <h2>Tu carrito está vacío</h2>
+                        <p>Agrega productos para comenzar tu compra</p>
+                        <button class="back-to-shop-btn" onclick="window.location.href='index.html'">
+                            Volver a la tienda
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            const total = calculateTotal(items);
+
+            let cartHTML = '<div class="cart-items">';
+            
+            items.forEach((item, index) => {
+                cartHTML += `
+                    <div class="cart-item">
+                        <div class="cart-item-image">
+                            <img src="${item.image}" alt="${item.title}">
+                        </div>
+                        <div class="cart-item-info">
+                            <div class="cart-item-title">${item.title}</div>
+                            <div class="cart-item-price">PRECIO DE VENTA: ${item.price}</div>
+                            <div class="cart-item-description">${item.description}</div>
+                            <div class="cart-item-actions">
+                                <button class="remove-btn" onclick="removeFromCart(${index})">
+                                    Eliminar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            cartHTML += '</div>';
+
+            cartHTML += `
+                <div class="cart-summary">
+                    <div class="cart-total">
+                        <span class="cart-total-label">TOTAL:</span>
+                        <span class="cart-total-amount">${formatPrice(total)}</span>
+                    </div>
+                    <button class="checkout-btn" onclick="checkout()">CONTINUAR</button>
+                    <div class="continue-shopping">
+                        <a onclick="window.location.href='index.html'">← Continuar comprando</a>
+                    </div>
+                </div>
+            `;
+
+            cartContent.innerHTML = cartHTML;
+        }
+
+        // Función para proceder al checkout
+        function checkout() {
+            const items = getCartItems();
+            if (items.length === 0) {
+                alert('Tu carrito está vacío');
+                return;
+            }
+            
+            alert('Procediendo al pago... (Funcionalidad de pago por implementar)');
+            // Aquí puedes agregar la lógica para proceder al pago
+            // Por ejemplo, redirigir a una página de checkout
+            // window.location.href = 'checkout.html';
+        }
+
+        // Renderizar el carrito al cargar la página
+        document.addEventListener('DOMContentLoaded', renderCart);
+    </script>
+</body>
+</html>

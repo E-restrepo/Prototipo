@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bleach Remix N.01</title>
+    <link rel="stylesheet" href="blach.css">
+</head>
+<body>
+    <div class="product-page">
+        <button class="close-button" onclick="window.history.back()">×</button>
+        
+        <div class="product-container">
+            <div class="product-image-section">
+                <img src="bleach.svg" alt="Bleach Remix N.01" class="product-img">
+            </div>
+            
+            <div class="product-info-section">
+                <h1 class="product-name">BLEACH REMIX N.01</h1>
+                <p class="product-price">PRECIO DE VENTA: $54.500</p>
+                
+                <div class="product-description">
+                    <p>
+                        "BLEACH REMIX" reagrupa y presenta la historia original del manga "BLEACH" de Tite Kubo, que sigue a Ichigo Kurosaki, un adolescente que obtiene poderes de Shinigami (dios de la muerte) y debe proteger a los humanos de espíritus malignos mientras navega por un mundo de complejas luchas sobrenaturales.
+                    </p>
+                </div>
+                
+                <button class="add-to-cart-btn" onclick="addToCart()">AÑADIR AL CARRITO</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function addToCart() {
+            // Datos del producto
+            const product = {
+                title: 'Bleach Remix N.01',
+                price: '$54.500',
+                description: '"BLEACH REMIX" reagrupa y presenta la historia original del manga "BLEACH" de Tite Kubo, que sigue a Ichigo Kurosaki, un adolescente que obtiene poderes de Shinigami (dios de la muerte) y debe proteger a los humanos de espíritus malignos mientras navega por un mundo de complejas luchas sobrenaturales.',
+                image: 'bleach.svg'
+            };
+
+            // Obtener carrito actual
+            let cart = localStorage.getItem('cart');
+            cart = cart ? JSON.parse(cart) : [];
+
+            // Agregar producto
+            cart.push(product);
+
+            // Guardar en localStorage
+            localStorage.setItem('cart', JSON.stringify(cart));
+
+            // Redirigir al carrito
+            window.location.href = 'carrito.html';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOVEDADES - Tienda</title>
+    <link rel="stylesheet" href="styleHOME.css">
+    <script src="cart-common.js"></script>
+</head>
+<body>
+    <div class="header">
+        <h1>NOVEDADES</h1>
+    </div>
+
+    <nav class="navigation">
+        <button class="nav-button" onclick="window.location.href='manga.html'">Mangas</button>
+        <button class="nav-button">Comics</button>
+        <button class="nav-button">Figuras</button>
+        <button class="nav-button">Cartas</button>
+        <button class="nav-button" onclick="window.location.href='carrito.html'">🛒 Carrito</button>
+    </nav>
+
+    <div class="container">
+        <div class="products-grid">
+            <!-- Fila 1 -->
+            <a href="boticaria.html" class="product-card product-link">
+                <img src="boticaria.svg" alt="Los Diarios de la Boticaria" class="image">
+                <div class="product-title">Los Diarios de la Boticaria N.9</div>
+            </a>
+            
+            <a href="bleach.html" class="product-card product-link">
+                <img src="bleach.svg" alt="Bleach Remix" class="image">
+                <div class="product-title">Bleach Remix N.01</div>
+            </a>
+            
+            <div class="product-card">
+                <img src="full.svg" alt="Full Metal Alchemist" class="image">
+                <div class="product-title">Full Metal Alchemist - 10K Edition N.4</div>
+            </div>
+            
+            <div class="product-card">
+                <img src="innocent.svg" alt="Innocent" class="image">
+                <div class="product-title">Innocent N.01</div>
+            </div>
+            
+            <div class="product-card">
+                <img src="spiderman.svg" alt="Amazing Spider-Man" class="image">
+                <div class="product-title">Amazing Spider-Man N.18</div>
+            </div>
+
+            <!-- Fila 2 -->
+            <div class="product-card">
+                <img src="moon.svg" alt="Moon Knight" class="image">
+                <div class="product-title">Marvel Vintage HC Moon Knight</div>
+            </div>
+            
+            <div class="product-card">
+                <img src="black.svg" alt="Black Label" class="image">
+                <div class="product-title">Black Label Deluxe Punk Rock</div>
+            </div>
+            
+            <div class="product-card">
+                <img src="card.svg" alt="Pokemon TCG" class="image">
+                <div class="product-title">Pokemon TCG</div>
+            </div>
+            
+            <div class="product-card">
+                <img src="figure.svg" alt="Figura Anime" class="image">
+                <div class="product-title">Figura Anime</div>
+            </div>
+            
+            <div class="product-card">
+                <img src="one.svg" alt="One Piece" class="image">
+                <div class="product-title">One Piece N.86</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="productModal">
+        <div class="modal-content">
+            <button class="modal-close" id="closeModal">×</button>
+            <div class="modal-image">
+                <img id="modalImage" src="" alt="Producto">
+            </div>
+            <div class="modal-info">
+                <div class="modal-title" id="modalTitle"></div>
+                <div class="modal-price" id="modalPrice">PRECIO DE VENTA: $42.000</div>
+                <div class="modal-description" id="modalDescription">
+                    La caravana visita el palacio luego de mucho tiempo de misterio, por lo que Maomao y Xiahuang salen a disfrutar de las compras. Allí se encuentran con la dama de compañía que rescató a la gatita. Además, Jinshi le hace un nuevo pedido, el cual se conecta con otro incidente... ¡Este volumen 9 le trae a Maomao nuevos incidentes y misterios!
+                </div>
+                <button class="modal-button" id="addToCart">AÑADIR AL CARRITO</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Datos de productos (aquí puedes agregar más información de cada producto)
+        const productData = {
+            "Los Diarios de la Boticaria N.9": {
+                price: "$42.000",
+                description: "La caravana visita el palacio luego de mucho tiempo de misterio, por lo que Maomao y Xiahuang salen a disfrutar de las compras. Allí se encuentran con la dama de compañía que rescató a la gatita. Además, Jinshi le hace un nuevo pedido, el cual se conecta con otro incidente... ¡Este volumen 9 le trae a Maomao nuevos incidentes y misterios!"
+            },
+            "Bleach Remix N.01": {
+                price: "$35.000",
+                description: "Ichigo Kurosaki nunca pidió la habilidad de ver fantasmas, solo quería proteger a su familia. Pero cuando un Hollow ataca a su familia, Ichigo se convierte involuntariamente en un Soul Reaper. ¡Comienza una nueva aventura!"
+            },
+            "Full Metal Alchemist - 10K Edition N.4": {
+                price: "$38.000",
+                description: "Los hermanos Elric continúan su búsqueda de la Piedra Filosofal. En este volumen, se enfrentan a nuevos enemigos y descubren más secretos sobre la alquimia y el pasado de su padre."
+            },
+            "Innocent N.01": {
+                price: "$45.000",
+                description: "Francia, siglo XVIII. Charles-Henri Sanson es el verdugo real de París. Una historia fascinante sobre el hombre que ejecutó a Luis XVI y María Antonieta durante la Revolución Francesa."
+            },
+            "Amazing Spider-Man N.18": {
+                price: "$25.000",
+                description: "Peter Parker enfrenta nuevos desafíos como Spider-Man. Entre la vida personal, el trabajo y la responsabilidad de ser un superhéroe, Peter debe encontrar el equilibrio perfecto."
+            },
+            "Marvel Vintage HC Moon Knight": {
+                price: "$55.000",
+                description: "La colección definitiva de Moon Knight. Marc Spector, un mercenario que fue resucitado por el dios egipcio Khonshu para ser su avatar en la Tierra. Edición de lujo tapa dura."
+            },
+            "Black Label Deluxe Punk Rock": {
+                price: "$48.000",
+                description: "Una edición especial de DC Black Label. Historias maduras y alternativas de tus personajes favoritos de DC Comics. Contenido para lectores adultos."
+            },
+            "Pokemon TCG": {
+                price: "$120.000",
+                description: "Caja de sobres coleccionables del juego de cartas Pokémon. Incluye cartas especiales, holográficas y ediciones limitadas. ¡Completa tu colección!"
+            },
+            "Figura Anime": {
+                price: "$85.000",
+                description: "Figura de colección de alta calidad. Detalles pintados a mano, articulaciones móviles y accesorios incluidos. Perfecta para los coleccionistas más exigentes."
+            },
+            "One Piece N.86": {
+                price: "$32.000",
+                description: "La tripulación de Sombrero de Paja continúa su aventura en el Nuevo Mundo. Luffy y sus amigos enfrentan nuevos enemigos y se acercan cada vez más al One Piece."
+            }
+        };
+
+        // Elementos del modal
+        const modal = document.getElementById('productModal');
+        const closeModalBtn = document.getElementById('closeModal');
+        const modalImage = document.getElementById('modalImage');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalPrice = document.getElementById('modalPrice');
+        const modalDescription = document.getElementById('modalDescription');
+        const addToCartBtn = document.getElementById('addToCart');
+
+        // Agregar funcionalidad a los botones de navegación
+        const navButtons = document.querySelectorAll('.nav-button');
+        navButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                navButtons.forEach(btn => btn.style.backgroundColor = '#7a7a7a');
+                this.style.backgroundColor = '#5a5a5a';
+                console.log(`Navegando a: ${this.textContent}`);
+            });
+        });
+
+        // Agregar funcionalidad a las tarjetas de productos (excepto las que son enlaces)
+        const productCards = document.querySelectorAll('.product-card:not(.product-link)');
+        productCards.forEach(card => {
+            card.addEventListener('click', function() {
+                const title = this.querySelector('.product-title').textContent;
+                const imageSrc = this.querySelector('.product-image').src;
+                
+                // Llenar información del modal
+                modalImage.src = imageSrc;
+                modalTitle.textContent = title;
+                
+                // Buscar datos del producto
+                if (productData[title]) {
+                    modalPrice.textContent = `PRECIO DE VENTA: ${productData[title].price}`;
+                    modalDescription.textContent = productData[title].description;
+                } else {
+                    modalPrice.textContent = "PRECIO DE VENTA: $40.000";
+                    modalDescription.textContent = "Descripción del producto no disponible. ¡Consúltanos para más información sobre este increíble producto!";
+                }
+                
+                // Mostrar modal
+                modal.classList.add('active');
+            });
+        });
+
+        // Cerrar modal al hacer clic en la X
+        closeModalBtn.addEventListener('click', function() {
+            modal.classList.remove('active');
+        });
+
+        // Cerrar modal al hacer clic fuera del contenido
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                modal.classList.remove('active');
+            }
+        });
+
+        // Funcionalidad del botón "Añadir al carrito"
+        addToCartBtn.addEventListener('click', function() {
+            const productName = modalTitle.textContent;
+            alert(`¡${productName} añadido al carrito!`);
+            modal.classList.remove('active');
+        });
+
+        // Cerrar modal con tecla ESC
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && modal.classList.contains('active')) {
+                modal.classList.remove('active');
+            }
+        });
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

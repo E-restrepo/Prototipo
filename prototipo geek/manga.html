@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mangas - Tienda</title>
+    <link rel="stylesheet" href="manga.css">
+    <script src="cart-common.js"></script>
+</head>
+<body>
+    <div class="category-header">
+        <button class="back-button" onclick="window.location.href='index.html'">←</button>
+        <h1 class="category-title">MANGAS</h1>
+        <button class="cart-button" onclick="window.location.href='carrito.html'">🛒 Carrito</button>
+    </div>
+    <div class="category-underline"></div>
+
+    <div class="container">
+        <div class="products-grid">
+            <!-- Productos de Manga -->
+            <a href="boticaria.html" class="product-card product-link">
+                <img src="boticaria.svg" alt="Los Diarios de la Boticaria" class="image">
+                <div class="product-title">Los Diarios de la Boticaria N.9</div>
+            </a>
+            
+            <a href="bleach.html" class="product-card product-link">
+                <img src="bleach.svg" alt="Bleach Remix" class="image">
+                <div class="product-title">Bleach Remix N.01</div>
+            </a>
+            
+            <div class="product-card">
+                <img src="full.svg" alt="Full Metal Alchemist" class="image">
+                <div class="product-title">Full Metal Alchemist - 10K Edition N.4</div>
+            </div>
+            
+            <div class="product-card">
+                <img src="innocent.svg" alt="Innocent" class="image">
+                <div class="product-title">Innocent N.01</div>
+            </div>
+            
+            <div class="product-card">
+                <img src="one.svg" alt="One Piece" class="image">
+                <div class="product-title">One Piece N.86</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Modal para productos que no tienen página propia
+        const productCards = document.querySelectorAll('.product-card:not(.product-link)');
+        productCards.forEach(card => {
+            card.addEventListener('click', function() {
+                const title = this.querySelector('.product-title').textContent;
+                alert(`Producto seleccionado: ${title}`);
+                // Aquí puedes agregar lógica para abrir un modal o redirigir
+            });
+        });
+    </script>
+</body>
+</html>
